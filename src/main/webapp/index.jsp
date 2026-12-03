@@ -16,6 +16,18 @@
 <link rel="apple-touch-icon" href="assets/img/logo-uamsat.png">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.galerie-defilante{padding:30px 0 10px;text-align:center}
+.galerie-defilante h2{font-family:'Playfair Display',serif;font-size:32px;color:#144A9A}
+.galerie-defilante h2 span{color:#C9A227}
+.galerie-defilante p{color:#64748B;margin-top:8px}
+.defile-images{overflow:hidden;margin-top:18px;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+.defile-track{display:flex;gap:14px;width:max-content;animation:defileImg 22s linear infinite}
+.defile-images:hover .defile-track{animation-play-state:paused}
+.defile-track img{width:280px;height:190px;object-fit:cover;border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,.12);flex-shrink:0}
+@keyframes defileImg{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.defile-track img{width:200px;height:140px}.galerie-defilante h2{font-size:24px}}
+</style>
 </head>
 <body>
 
@@ -23,7 +35,7 @@
   <div class="defile">
     <span>Admission 2026-2027 ouverte</span>
     <span>Bourse -30% pour les 50 premiers inscrits</span>
-    <span>Inscription DUT : 75 000 F - Licence / Master : 100 000 F</span>
+    <span>Diplomes reconnus par l'Etat et le CAMES</span>
     <span>Avenue du 3e Pont - Missabougou, Bamako</span>
     <span>Tel : +223 90 26 96 27 - +223 65 32 32 42 - infos@uamsat.com</span>
   </div>
@@ -95,7 +107,7 @@
     <p>UAMSAT est agreee et reconnue par l'Etat Malien et le CAMES. Notre objectif est de former les leaders de demain par une pedagogie d'ouverture, la culture de l'excellence et l'innovation.</p>
     <div class="check">
       <div><i class="fa-solid fa-circle-check"></i> <b>Diplomes reconnus</b><br><span>Etat Malien + CAMES</span></div>
-      <div><i class="fa-solid fa-circle-check"></i> <b>Certifications</b><br><span>HUAWEI ICT + MICROSOFT</span></div>
+      <div><i class="fa-solid fa-circle-check"></i> <b>Certifications</b><br><span>HUAWEI ICT + 【entity-MICROSOFT¦canonical_name=MICROSOFT】</span></div>
       <div><i class="fa-solid fa-circle-check"></i> <b>Partenariat</b><br><span>TechnoLAB - ISTA</span></div>
       <div><i class="fa-solid fa-circle-check"></i> <b>International</b><br><span>Gabon, Burkina Faso, etc.</span></div>
     </div>
@@ -115,32 +127,29 @@
     <button data-filtre="dut">DUT</button>
   </div>
   <div class="grille" id="grille">
-    <div class="carte carte-3d" data-cat="licence"><div class="haut c1"><i class="fa-solid fa-computer"></i> Informatique de Gestion</div><div class="bas"><span class="tag">LICENCE - BAC+3</span><p>Developpement, bases de donnees, gestion de projet.</p><div class="prix">500 000 F <span>/ an - DUT 1 / Licence 1 Gestion</span></div></div></div>
-    <div class="carte carte-3d" data-cat="licence"><div class="haut c2"><i class="fa-solid fa-tower-broadcast"></i> Telecommunications et Reseaux</div><div class="bas"><span class="tag">LICENCE - BAC+3</span><p>Fibre optique, 5G, reseaux d'entreprise.</p><div class="prix">600 000 F <span>/ an - Technique</span></div></div></div>
-    <div class="carte carte-3d" data-cat="master"><div class="haut c3"><i class="fa-solid fa-briefcase"></i> Management des Entreprises</div><div class="bas"><span class="tag">MASTER - BAC+5</span><p>Strategie, finance, leadership.</p><div class="prix">800 000 F <span>/ an - Master 1 Gestion</span></div></div></div>
-    <div class="carte carte-3d" data-cat="master"><div class="haut c4"><i class="fa-solid fa-brain"></i> Data et Intelligence Artificielle</div><div class="bas"><span class="tag">MASTER - BAC+5</span><p>Data, IA, Python. La filiere de l'avenir.</p><div class="prix">900 000 F <span>/ an - Master Technique</span></div></div></div>
-    <div class="carte carte-3d" data-cat="dut"><div class="haut c5"><i class="fa-solid fa-code"></i> Genie Logiciel</div><div class="bas"><span class="tag">DUT - BAC+2</span><p>En 2 ans tu sais coder.</p><div class="prix">600 000 F <span>/ an - DUT Technique</span></div></div></div>
-    <div class="carte carte-3d" data-cat="dut"><div class="haut c6"><i class="fa-solid fa-calculator"></i> Comptabilite et Finance</div><div class="bas"><span class="tag">DUT - BAC+2</span><p>Compta, audit, gestion.</p><div class="prix">500 000 F <span>/ an - DUT Gestion</span></div></div></div>
+    <div class="carte carte-3d" data-cat="licence"><div class="haut c1"><i class="fa-solid fa-computer"></i> Informatique de Gestion</div><div class="bas"><span class="tag">LICENCE - BAC+3</span><p>Developpement, bases de donnees, gestion de projet.</p></div></div>
+    <div class="carte carte-3d" data-cat="licence"><div class="haut c2"><i class="fa-solid fa-tower-broadcast"></i> Telecommunications et Reseaux</div><div class="bas"><span class="tag">LICENCE - BAC+3</span><p>Fibre optique, 5G, reseaux d'entreprise.</p></div></div>
+    <div class="carte carte-3d" data-cat="master"><div class="haut c3"><i class="fa-solid fa-briefcase"></i> Management des Entreprises</div><div class="bas"><span class="tag">MASTER - BAC+5</span><p>Strategie, finance, leadership.</p></div></div>
+    <div class="carte carte-3d" data-cat="master"><div class="haut c4"><i class="fa-solid fa-brain"></i> Data et Intelligence Artificielle</div><div class="bas"><span class="tag">MASTER - BAC+5</span><p>Data, IA, Python. La filiere de l'avenir.</p></div></div>
+    <div class="carte carte-3d" data-cat="dut"><div class="haut c5"><i class="fa-solid fa-code"></i> Genie Logiciel</div><div class="bas"><span class="tag">DUT - BAC+2</span><p>En 2 ans tu sais coder.</p></div></div>
+    <div class="carte carte-3d" data-cat="dut"><div class="haut c6"><i class="fa-solid fa-calculator"></i> Comptabilite et Finance</div><div class="bas"><span class="tag">DUT - BAC+2</span><p>Compta, audit, gestion.</p></div></div>
   </div>
 </section>
 
-<section class="tarifs">
-  <h2>Tarifs <span>annuels officiels</span></h2>
-  <div class="table-tarifs">
-    <table>
-      <tr><th>Module de formation</th><th>Sciences de Gestion</th><th>Sciences Techniques</th></tr>
-      <tr><td><b>DUT 1 / Licence 1</b></td><td>500 000 F</td><td>600 000 F</td></tr>
-      <tr><td><b>DUT 2 / Licence 2</b></td><td>500 000 F</td><td>600 000 F</td></tr>
-      <tr><td><b>Licence 3</b></td><td>700 000 F</td><td>800 000 F</td></tr>
-      <tr><td><b>Master 1</b></td><td>800 000 F</td><td>900 000 F</td></tr>
-      <tr><td><b>Master 2</b></td><td>800 000 F</td><td>900 000 F</td></tr>
-    </table>
+<section class="galerie-defilante">
+  <h2>Découvrez <span>UAMSAT en images</span></h2>
+  <p>La vie à l'université, les salles, les étudiants.</p>
+  <div class="defile-images">
+    <div class="defile-track">
+      <img src="assets/img/a.png" alt="UAMSAT">
+      <img src="assets/img/b.png" alt="UAMSAT">
+      <img src="assets/img/c.png" alt="UAMSAT">
+      <img src="assets/img/d.png" alt="UAMSAT">
+      <img src="assets/img/e.png" alt="UAMSAT">
+      <img src="assets/img/f.png" alt="UAMSAT">
+      <img src="assets/img/g.png" alt="UAMSAT">
+    </div>
   </div>
-  <p class="paiement-note">
-    <i class="fa-solid fa-circle-info"></i> <b>Frais d'inscription :</b> DUT 75 000 F - Licence / Master 100 000 F (non remboursables)<br>
-    <i class="fa-solid fa-credit-card"></i> <b>Modalites :</b> 40% avant demarrage des cours - 30% en Janvier - 30% en Avril<br>
-    <i class="fa-solid fa-shirt"></i> Le paiement d'au moins 30% donne droit a 2 tenues (costumes)
-  </p>
 </section>
 
 <section class="pourquoi">
