@@ -1,44 +1,38 @@
-const CACHE_NAME = 'uamsat-v1';
-const URLS_TO_CACHE = [
-  '/',
-  '/index.jsp',
-  '/about.jsp',
-  '/formations.jsp',
-  '/admission.jsp',
-  '/quiz.jsp',
-  '/contact.jsp',
-  '/style.css',
-  '/script.js',
-  '/manifest.webmanifest',
-  '/assets/img/logo-uamsat.png'
-];
+const CACHE = 'uamsat-v2';
 
-self.addEventListener('install', function(event) {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(URLS_TO_CACHE);
+self.addEventListener('install', function(e) {
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', function(e) {
+  e.waitUntil(
+    caches.keys().then(function(keys) {
+      return Promise.all(keys.map(function(k) {
+        if (k !== CACHE) return caches.delete(k);
+      }));
+    }).then(function() {
+      return self.clients.claim();
     })
   );
 });
 
-self.addEventListener('fetch', function(event) {
-  event.respondWith(
-    caches.match(event.request).then(function(response) {
-      return response || fetch(event.request);
-    })
-  );
-});
-
-self.addEventListener('activate', function(event) {
-  event.waitUntil(
-    caches.keys().then(function(cacheNames) {
-      return Promise.all(
-        cacheNames.map(function(cacheName) {
-          if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
+self.addEventListener('fetch', function(e) {
+  var url = e.request.url;
+  // Pour les pages .jsp : toujours prendre la NOUVELLE version sur internet, pas l'ancienne en mémoire
+  if (url.indexOf('.jsp') !== -1 || url.indexOf('uamsat.onrender.com') !== -1) {
+    e.respondWith(
+      fetch(e.request).then(function(res) {
+        return res;
+      }).catch(function() {
+        return caches.match(e.request);
+      })
+    );
+    return;
+  }
+  // Pour les images / css : on peut garder en mémoire
+  e.respondWith(
+    caches.match(e.request).then(function(cached) {
+      return cached || fetch(e.request);
     })
   );
 });
