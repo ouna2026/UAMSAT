@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Formations - UAMSAT</title>
-
 <link rel="icon" type="image/png" href="assets/img/logo-uamsat.png">
 <link rel="apple-touch-icon" href="assets/img/logo-uamsat.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +12,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="UAMSAT">
-
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
@@ -58,16 +56,15 @@ img{max-width:100%;height:auto}
 .carte .bas{padding:20px}
 .tag{display:inline-block;background:#FEF3C7;color:#92400E;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700}
 .carte .bas p{color:#64748B;font-size:14px;line-height:1.6;margin:8px 0}
-.prix{margin-top:12px;font-weight:800;font-size:16px}
-.prix span{font-size:12px;color:#64748B;font-weight:400}
-.tarifs{margin:45px 0;background:#144A9A;color:#fff;border-radius:20px;padding:30px 20px}
-.tarifs h2{text-align:center;font-family:'Playfair Display',serif;font-size:30px}
-.tarifs h2 span{color:#FFD700}
-.table-box{max-width:900px;margin:25px auto 0;background:#fff;color:#1A1A1A;border-radius:16px;overflow:hidden;overflow-x:auto}
-.table-box table{width:100%;border-collapse:collapse;font-size:14px}
-.table-box th{background:#0A234B;color:#fff;padding:14px;text-align:left;white-space:nowrap}
-.table-box td{padding:14px;border-bottom:1px solid #E2E8F0}
-.note{text-align:center;margin-top:16px;color:#E2E8F0;font-size:14px;line-height:1.7}
+.galerie-defilante{margin:45px 0;text-align:center}
+.galerie-defilante h2{font-family:'Playfair Display',serif;font-size:30px;color:#144A9A}
+.galerie-defilante h2 span{color:#C9A227}
+.galerie-defilante p{color:#64748B;margin-top:8px}
+.defile-images{overflow:hidden;margin-top:18px;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+.defile-track{display:flex;gap:14px;width:max-content;animation:defileImg 22s linear infinite}
+.defile-images:hover .defile-track{animation-play-state:paused}
+.defile-track img{width:280px;height:190px;object-fit:cover;border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,.12);flex-shrink:0}
+@keyframes defileImg{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .fin{text-align:center;margin:45px 0 60px}
 .fin h2{font-family:'Playfair Display',serif;color:#144A9A;font-size:27px;margin-bottom:18px}
 .fin a{display:inline-block;background:#C9A227;color:#fff;padding:14px 28px;border-radius:30px;font-weight:800}
@@ -99,11 +96,9 @@ footer h3 span{color:#FFD700}
   .hero-left h1{font-size:30px}
   .filtres button{padding:9px 16px;font-size:13px}
   .grille{grid-template-columns:1fr 1fr}
-  .tarifs{padding:25px 12px}
-  .table-box table{min-width:560px;font-size:13px}
+  .defile-track img{width:230px;height:160px}
   .foot{flex-direction:column;gap:16px}
 }
-/* ===== PETIT TELEPHONE 480px ===== */
 @media(max-width:480px){
   .logo{font-size:16px;gap:8px}
   .logo img{width:44px;height:44px}
@@ -112,9 +107,7 @@ footer h3 span{color:#FFD700}
   .hero-btns a{width:100%}
   .grille{grid-template-columns:1fr}
   .carte .haut{font-size:17px;height:115px}
-  .tarifs h2{font-size:24px}
-  .table-box table{min-width:520px;font-size:12px}
-  .table-box th,.table-box td{padding:10px 8px}
+  .defile-track img{width:200px;height:140px}
   .fin h2{font-size:22px}
   .fin a{width:100%}
 }
@@ -126,10 +119,7 @@ footer h3 span{color:#FFD700}
 
 <div class="menu">
   <div class="logo"><img src="assets/img/logo-uamsat.png" alt="Logo UAMSAT"><div>UAMSAT<small>.</small></div></div>
-
-  <!-- 3 BARRES A DROITE -->
   <button class="menu-burger" id="menuBurger" aria-label="Menu"><span></span><span></span><span></span></button>
-
   <div class="menu-liens" id="menuLiens">
     <a href="index.jsp">Accueil</a>
     <a href="about.jsp">A Propos</a>
@@ -166,27 +156,28 @@ footer h3 span{color:#FFD700}
   </div>
 
   <div class="grille" id="grille">
-    <div class="carte" data-cat="licence"><div class="haut c1"><span>Informatique de Gestion</span></div><div class="bas"><span class="tag">LICENCE - BAC+3</span><p>Développement, bases de données, gestion de projet.</p><div class="prix">500 000 F <span>/ an - Licence 1 Gestion</span></div></div></div>
-    <div class="carte" data-cat="licence"><div class="haut c2"><span>Télécommunications et Réseaux</span></div><div class="bas"><span class="tag">LICENCE - BAC+3</span><p>Fibre optique, 5G, réseaux d'entreprise.</p><div class="prix">600 000 F <span>/ an - Technique</span></div></div></div>
-    <div class="carte" data-cat="master"><div class="haut c3"><span>Management des Entreprises</span></div><div class="bas"><span class="tag">MASTER - BAC+5</span><p>Stratégie, finance, leadership.</p><div class="prix">800 000 F <span>/ an - Master 1 Gestion</span></div></div></div>
-    <div class="carte" data-cat="master"><div class="haut c4"><span>Data et Intelligence Artificielle</span></div><div class="bas"><span class="tag">MASTER - BAC+5</span><p>Data, IA, Python. La filière de l'avenir.</p><div class="prix">900 000 F <span>/ an - Master Technique</span></div></div></div>
-    <div class="carte" data-cat="dut"><div class="haut c5"><span>Génie Logiciel</span></div><div class="bas"><span class="tag">DUT - BAC+2</span><p>En 2 ans tu sais coder.</p><div class="prix">600 000 F <span>/ an - DUT Technique</span></div></div></div>
-    <div class="carte" data-cat="dut"><div class="haut c6"><span>Comptabilité et Finance</span></div><div class="bas"><span class="tag">DUT - BAC+2</span><p>Compta, audit, gestion.</p><div class="prix">500 000 F <span>/ an - DUT Gestion</span></div></div></div>
+    <div class="carte" data-cat="licence"><div class="haut c1"><span>Informatique de Gestion</span></div><div class="bas"><span class="tag">LICENCE - BAC+3</span><p>Développement, bases de données, gestion de projet.</p></div></div>
+    <div class="carte" data-cat="licence"><div class="haut c2"><span>Télécommunications et Réseaux</span></div><div class="bas"><span class="tag">LICENCE - BAC+3</span><p>Fibre optique, 5G, réseaux d'entreprise.</p></div></div>
+    <div class="carte" data-cat="master"><div class="haut c3"><span>Management des Entreprises</span></div><div class="bas"><span class="tag">MASTER - BAC+5</span><p>Stratégie, finance, leadership.</p></div></div>
+    <div class="carte" data-cat="master"><div class="haut c4"><span>Data et Intelligence Artificielle</span></div><div class="bas"><span class="tag">MASTER - BAC+5</span><p>Data, IA, Python. La filière de l'avenir.</p></div></div>
+    <div class="carte" data-cat="dut"><div class="haut c5"><span>Génie Logiciel</span></div><div class="bas"><span class="tag">DUT - BAC+2</span><p>En 2 ans tu sais coder.</p></div></div>
+    <div class="carte" data-cat="dut"><div class="haut c6"><span>Comptabilité et Finance</span></div><div class="bas"><span class="tag">DUT - BAC+2</span><p>Compta, audit, gestion.</p></div></div>
   </div>
 
-  <div class="tarifs">
-    <h2>Tarifs <span>annuels officiels</span></h2>
-    <div class="table-box">
-      <table>
-        <tr><th>Module de formation</th><th>Sciences de Gestion</th><th>Sciences Techniques</th></tr>
-        <tr><td><b>DUT 1 / Licence 1</b></td><td>500 000 F</td><td>600 000 F</td></tr>
-        <tr><td><b>DUT 2 / Licence 2</b></td><td>500 000 F</td><td>600 000 F</td></tr>
-        <tr><td><b>Licence 3</b></td><td>700 000 F</td><td>800 000 F</td></tr>
-        <tr><td><b>Master 1</b></td><td>800 000 F</td><td>900 000 F</td></tr>
-        <tr><td><b>Master 2</b></td><td>800 000 F</td><td>900 000 F</td></tr>
-      </table>
+  <div class="galerie-defilante">
+    <h2>Découvrez <span>UAMSAT en images</span></h2>
+    <p>La vie à l'université, les salles, les étudiants.</p>
+    <div class="defile-images">
+      <div class="defile-track">
+        <img src="assets/img/a.png" alt="UAMSAT">
+        <img src="assets/img/b.png" alt="UAMSAT">
+        <img src="assets/img/c.png" alt="UAMSAT">
+        <img src="assets/img/d.png" alt="UAMSAT">
+        <img src="assets/img/e.png" alt="UAMSAT">
+        <img src="assets/img/f.png" alt="UAMSAT">
+        <img src="assets/img/g.png" alt="UAMSAT">
+      </div>
     </div>
-    <p class="note"><b>Frais d'inscription :</b> DUT 75 000 F - Licence / Master 100 000 F (non remboursables)<br><b>Modalités :</b> 40% avant démarrage des cours - 30% en Janvier - 30% en Avril<br>Le paiement d'au moins 30% donne droit à 2 tenues (costumes)</p>
   </div>
 
   <div class="fin">
@@ -217,7 +208,6 @@ document.querySelectorAll('#menuLiens a').forEach(function(lien){
     document.getElementById('menuBurger').classList.remove('ouvert');
   });
 });
-
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('sw.js');
