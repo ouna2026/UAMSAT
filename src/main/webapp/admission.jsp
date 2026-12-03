@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admission - UAMSAT</title>
-
 <link rel="icon" type="image/png" href="assets/img/logo-uamsat.png">
 <link rel="apple-touch-icon" href="assets/img/logo-uamsat.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +12,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="UAMSAT">
-
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
@@ -60,8 +58,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#144A9A;backgr
 .info-card p{font-size:14px;line-height:1.7;color:#E2E8F0;margin-bottom:12px}
 .info-card .box{background:rgba(255,255,255,.12);border-radius:14px;padding:16px;margin:16px 0;font-size:14px;line-height:1.7}
 .info-card .box b{color:#FFD700}
-.paiement{background:#fff;color:#1A1A1A;border-radius:14px;padding:16px;margin-top:16px;font-size:14px;line-height:1.7}
-.paiement b{color:#144A9A}
 footer{background:#0A234B;color:#CBD5E1;padding:40px 5% 20px}
 footer h3{color:#fff;font-size:24px}
 footer h3 span{color:#FFD700}
@@ -112,7 +108,6 @@ footer h3 span{color:#FFD700}
 <div class="menu">
   <div class="logo"><img src="assets/img/logo-uamsat.png" alt="Logo UAMSAT"><div>UAMSAT<small>.</small></div></div>
   <button class="menu-burger" id="menuBurger" aria-label="Menu"><span></span><span></span><span></span></button>
-
   <div class="menu-liens" id="menuLiens">
     <a href="index.jsp">Accueil</a>
     <a href="about.jsp">A Propos</a>
@@ -130,7 +125,7 @@ footer h3 span{color:#FFD700}
       <span class="badge">ADMISSION 2026-2027</span>
       <h1>Inscris-toi à<br><span>UAMSAT maintenant.</span></h1>
       <p class="hero-sous">Remplis le formulaire en 2 minutes. On te rappelle pour valider ton dossier.</p>
-      <p class="hero-desc">Bourse -30% pour les 50 premiers inscrits. Inscription DUT : 75 000 F - Licence / Master : 100 000 F.</p>
+      <p class="hero-desc">Bourse -30% pour les 50 premiers inscrits.</p>
     </div>
     <div class="hero-right">
       <img src="assets/img/logo-photo.png" alt="Affiche UAMSAT">
@@ -182,20 +177,12 @@ footer h3 span{color:#FFD700}
       <h3>Pourquoi s'inscrire <span>maintenant ?</span></h3>
       <p><b>1.</b> Tu réserves ta place avant que les classes soient pleines.</p>
       <p><b>2.</b> Tu profites de la bourse -30% pour les 50 premiers.</p>
-      <p><b>3.</b> Tu reçois tes 2 tenues (costumes) dès que tu paies 30%.</p>
       <div class="box">
         <b>Adresse :</b><br>
         Avenue du 3e Pont - Missabougou,<br>
         Cité UNICEF face à la station SONEF, Bamako - Mali<br><br>
         <b>Tél :</b> +223 90 26 96 27 / +223 65 32 32 42<br>
         <b>Email :</b> infos@uamsat.com
-      </div>
-      <div class="paiement">
-        <b>Frais d'inscription :</b><br>
-        DUT : 75 000 F - Licence / Master : 100 000 F<br><br>
-        <b>Paiement :</b> 40% avant les cours - 30% en Janvier - 30% en Avril<br><br>
-        <b>Compte BDM :</b><br>
-        ML016 01207 020401383230 25
       </div>
     </div>
   </div>
@@ -223,7 +210,6 @@ document.querySelectorAll('#menuLiens a').forEach(function(lien){
     document.getElementById('menuBurger').classList.remove('ouvert');
   });
 });
-
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('sw.js');
